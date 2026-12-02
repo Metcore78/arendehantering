@@ -4,6 +4,7 @@
 **Datum:** 2026-11-26
 **Status:** Skiss för diskussion (inte färdig lösningsdesign)
 **Bygger på:** [`sdp-api-rapport.md`](sdp-api-rapport.md) (användningsfall UC1–UC12, brister B1–B14)
+**Alternativ:** [`integrationslager-skiss-tunn.md`](integrationslager-skiss-tunn.md) (uppgift 03) skissar ett tunnare, synkront integrationslager utan kanonisk modell och utan lagring, med ServiceNow som exempel. Jämförelsen mellan de två uppläggen finns i det dokumentets avsnitt 13.
 
 ---
 
@@ -89,17 +90,17 @@ flowchart LR
     VC["Leverantör C<br/>(e-post)"]
   end
 
-  SDP -- "1. tunn webhook (privat)" --> APIM
+  SDP -- "(1) tunn webhook (privat)" --> APIM
   APIM --> QIN
   QIN --> SDPAD
-  SDPAD -- "2. REST API v3 (privat)" --> SDP
+  SDPAD -- "(2) REST API v3 (privat)" --> SDP
   SDPAD <--> TOP
   TOP <--> VAD
   QIN --> VAD
-  VAD -- "3. REST ut via fast IP" --> VA
+  VAD -- "(3) REST ut via fast IP" --> VA
   VAD --> VB
   VAD -- "e-post" --> VC
-  VA -- "4. webhook" --> AGW --> APIM
+  VA -- "(4) webhook" --> AGW --> APIM
   VC -- "e-post till brevlåda" --> VAD
   SDPAD --- XREF
   VAD --- XREF
