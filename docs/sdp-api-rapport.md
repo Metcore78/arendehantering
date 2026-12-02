@@ -407,6 +407,8 @@ Rekommenderad modell: **ett huvudärende** (eller ett problem) bär leverantörs
 > - E-post till och från leverantörer utan API går via integrationslagrets brevlådor, inte via SDP:s e-posthantering (punkt 5).
 > - En gemensam integrationstekniker räcker, eftersom leverantörer aldrig anropar SDP direkt (jfr B5 och licenspunkten i 7.2).
 
+> **Tillägg 2026-12-02:** Ett alternativt, tunnare upplägg är skissat i [`integrationslager-skiss-tunn.md`](integrationslager-skiss-tunn.md): synkrona anrop utan kö och utan lagring i integrationslagret, med leverantörens ServiceNow som exempel. Där avviker punkt 2 ovan: teknikern startar varje överföring med en *Custom Menu*-knapp och får svaret direkt, och integrationslagret har varken kö eller omförsök. Jämförelsen mellan uppläggen finns i det dokumentets avsnitt 13.
+
 ### 7.2 Att verifiera i Organisation A:s installation
 
 Verifiera med instansens API-dokumentation under Admin → API / Developer Space, i en testmiljö:
@@ -421,6 +423,13 @@ Verifiera med instansens API-dokumentation under Admin → API / Developer Space
 - [ ] Minsta intervall för Custom Schedules
 - [ ] SLA-beteende vid statusen *Väntar på leverantör* (stoppad timer) i kombination med OLA
 - [ ] Licenspåverkan av integrationstekniker (en teknikerlicens per integration)
+
+Tillagt 2026-12-02. De tre första punkterna bär det tunna, synkrona upplägget i [`integrationslager-skiss-tunn.md`](integrationslager-skiss-tunn.md):
+
+- [ ] Om en *Custom Menu*-åtgärd kan köra en Deluge-funktion on-prem, och om funktionens meddelande visas för teknikern direkt eller bara skrivs i ärendets historik
+- [ ] Om funktionens returvärde (`result`, `message`, `operation` med t.ex. `UPDATE` och `ADD_NOTE`) kan uppdatera fält och lägga till anteckning när den körs från Custom Menu
+- [ ] Tidsgräns för `invokeurl` och för en funktions körning on-prem
+- [ ] Om ärendets historik kan läsas via API (`GET /api/v3/requests/{id}/_history`). ManageEngines versionsinformation ska nämna en sådan endpoint, vilket i så fall mildrar bristen i UC12 om att historik saknas i API:t. Uppgiften kommer från en sökträff och är inte läst i primärkällan.
 
 ### 7.3 Frågor till leverantörerna
 

@@ -36,11 +36,12 @@ Integration mot ServiceDesk Plus (SDP) för där Organisation A ska byta ut sitt
 - Beslut och kända begränsningar finns i `docs/beslut.md`.
 
 ## Aktuell uppgift
-- Gör en ny skiss på integrationslagret och utgå som tidigare från en antagen AIS arkitektur, men ignorera designbesluten som togs i Uppgift 02. Ta istället nya designbeslut utifrån de nya premisserna: Gör ett tunnare integrationlager denna gång, där vi inte har kanonisk modell. Vi antar också att vi inte behöver persistera meddelanden i integrationslagret utan all kommunikation (där så är möjligt) sker synkront. Går något fel i något av användningsfallen så får användaren felmeddelande och får göra om, det sker alltså ingen överlämning till integrationslagret som sedan tar ansvar för att meddelandet kommer fram. I det här fallet utgår vi från en konkret integration där infrastruktur- och IT-utrustningsleverantören använder en on-prem installation av ServiceNow, och det är dessa vi ska integrera mot. Skissa på hur den integrationen och integrationslagret skulle se ut. Integrationslagret ska kunna hantera att fler leverantörer kan integrera på samma sätt, dvs direkta integrationer mot strukturerade API:er. Det kommer i så fall handla om upptill 3 leverantörer, men det räcker till att börja med att exemplifiera med denna integration med ServiceNow. Dokumentera skillnader (fördelar/nackdelar) med detta upplägg kontra den tidigare skissen i uppgift 02.
+Ingen
 
 ## Avslutade uppgifter
 - 01: API-rapport (klar) → `docs/uppgifter/01-api-rapport.md`
 - 02: Skissa på hur integrationslagret skulle se ut. Antag att integrationslagret kommer vara en del i en generell integrationsplattform baserad på Azure Integrations Service (AIS) som hanterar flera andra integrationer mot andra system (som inte är kopplade till ärendehantering) och som hanterar andra integrationsmönster än just detta. Utgå från en antagen AIS arkitektur, så som en AIS plattform vanligen är upplagd. (klar) → `docs/uppgifter/02-Skiss-Integrationslager.md`, resultat i `docs/integrationslager-skiss.md`
+- 03: Ny skiss på integrationslagret med nya premisser: tunnare lager utan kanonisk modell och utan persistering, synkron kommunikation, exemplifierat med leverantörens ServiceNow on-prem, samt jämförelse med skissen i uppgift 02. (klar) → `docs/uppgifter/03-Skiss-Tunt-Integrationslager.md`, resultat i `docs/integrationslager-skiss-tunn.md`
 
 ## Konventioner
 - Döp slutförda uppgifter enligt: Löpnummer-BeskrivandeOrd-BeskrivandeOrd.md (ex: 02-Stubba-Integration.md), upptill 3 beskrivande ord.
