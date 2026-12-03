@@ -15,9 +15,9 @@ Utför uppgifterna nedan. Utgå från projektkontexten tillsammans med de arbete
 1. Om prompten innehåller en uppgift: utför den. Prompten går före
    Aktuell uppgift.
 2. Annars, om Aktuell uppgift pekar på en uppgiftsfil: läs den och utför den.
-3. Annars (Aktuell uppgift är `Ingen` och prompten saknar uppgift):
-   gör ingenting. Ändra, skapa eller committa inga filer. Svara kort att
-   det inte finns någon uppgift och avsluta.
+3. Annars om aktuell uppgift är `Ingen` och prompten saknar uppgift: Ändra, skapa eller committa inga filer om jag inte uttryckligen ber om det.
+4. Innehåller prompten en fråga eller diskussion snarare än en uppgift: svara och resonera, men ändra, skapa eller committa inga filer om jag inte uttryckligen ber om det.
+5. Om inget punkterna 1 till 4 är uppfyllda: svara kort att det inte finns någon uppgift att utföra eller fråga att besvara eller diskutera och avsluta.
 
 ## När en uppgift är klar
 - Arkivera uppgiften i mappen "uppgifter" som en markdown fil döpt enligt konventionen nedan. Sammanfatta hur uppgiften utfördes och hur resultatet av det arbetet sparats i projektet. Ta även med de ändringar som gjorts i tidigare arbete.
